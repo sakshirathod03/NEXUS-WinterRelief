@@ -27,31 +27,28 @@ NEXUS WinterRelief allows shelters to submit supply requests through a simple in
 - **Responsive Interface:** Access the platform through desktop and mobile browsers.
 - **Winter-Themed Experience:** A seasonal interface designed around the spirit of community support.
 
-## 🏗️ AWS Architecture
+## AWS Architecture
 
 The application uses the following architecture:
 
-```text
-             USER
-               |
-               v
-       React + Vite Frontend
-               |
-               v
-        Amazon API Gateway
-           (HTTP API)
-               |
-               v
-         AWS Lambda
-               |
-               v
-       FastAPI + Mangum
-               |
-               v
-        Amazon DynamoDB
-               |
-               v
-       Stored Relief Requests
+```mermaid
+flowchart TD
+    U["Shelter / Relief Coordinator"]
+    F["React + Vite Frontend"]
+    A["Amazon API Gateway - HTTP API"]
+    L["AWS Lambda - Python 3.13"]
+    M["FastAPI + Mangum"]
+    D[("Amazon DynamoDB - NEXUS-WinterRelief-Requests")]
+
+    U --> F
+    F -->|"GET /health, GET /requests, POST /requests"| A
+    A --> L
+    L --> M
+    M -->|"Read / Write requests"| D
+    D --> M
+    M --> L
+    L --> A
+    A --> F
 ```
 
 ### AWS Services Used
